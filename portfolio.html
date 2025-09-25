@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sanober Hussain — Website Developer</title>
+  <meta name="description" content="Sanober Hussain | Graphic Designer & Front-end Web Developer | Portfolio CV">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0A4D9C; /* blue accent */
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --card:#f8fafc;
+      --maxw:1100px;
+      --radius:12px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111827;line-height:1.48}
+    .container{max-width:var(--maxw);margin:36px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .avatar{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#1e88ff);display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{margin:0;font-size:20px}
+    .sub{color:var(--muted);font-size:13px;margin-top:4px}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:14px}
+    nav a.cta{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;margin-left:18px}
+
+    .grid{display:grid;grid-template-columns:1fr 340px;gap:28px;margin-top:20px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr;}.rightcol{order:2}}
+
+    /* Left column */
+    .card{background:var(--card);padding:20px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(10,77,156,0.06)}
+    .section{margin-bottom:18px}
+    .section h2{font-size:14px;margin:0 0 10px;color:var(--accent)}
+    p.lead{margin:0;color:var(--muted)}
+
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{background:white;padding:8px 10px;border-radius:8px;border:1px solid rgba(10,77,156,0.08);font-size:13px}
+
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    @media (max-width:700px){.portfolio-grid{grid-template-columns:repeat(2,1fr)}}
+
+    .thumb{position:relative;border-radius:8px;overflow:hidden;cursor:pointer}
+    .thumb img{width:100%;height:140px;object-fit:cover;display:block;transition:transform .35s}
+    .thumb:hover img{transform:scale(1.04)}
+    .thumb .meta{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,0.5);color:white;padding:6px 8px;border-radius:6px;font-size:13px}
+
+    /* Right column */
+    .rightcol .contact-list{display:flex;flex-direction:column;gap:8px}
+    .contact-list a{display:flex;gap:8px;align-items:center;color:var(--muted);text-decoration:none}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal-card{background:white;border-radius:10px;max-width:900px;width:100%;overflow:hidden}
+    .modal-card img{width:100%;height:60vh;object-fit:contain;background:#f3f4f6}
+    .modal-card .desc{padding:16px}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .tag{display:inline-block;background:rgba(10,77,156,0.08);color:var(--accent);padding:6px 8px;border-radius:8px;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="avatar">SH</div>
+        <div>
+          <h1>Sanober Hussain</h1>
+          <div class="sub">Front-end Web Developer.Designer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section class="leftcol">
+        <div class="card section">
+          <h2>Profile</h2>
+          <p class="lead">Creative and detail-oriented Graphic Designer skilled in branding, layout, and visual storytelling. Proficient with Adobe Photoshop, Illustrator, Canva, and After Effects. I create clean, effective visuals for social media, print, and web.</p>
+        </div>
+        <div class="card section">
+          <h2 id="portfolio">projects</h2>
+          <div class="portfolio-grid">
+            <!-- Replace data-project-image with actual image paths or urls -->
+            <div class="thumb" data-title="eLearning" data-desc="eLearning Project" data-image="elearning.PNG">
+              <img src="elearning.PNG" alt="eLearning">
+              <div class="meta">eLearning</div>
+            </div>
+            <div class="thumb" data-title="SMIT Page" data-desc="SMIT " data-image="image.png">
+              <img src="image.png" alt="Social Campaign">
+              <div class="meta">Sylani page</div>
+            </div>
+            <div class="thumb" data-title="Facebook Page" data-desc="Fafebook Page" data-image="FBpage.PNG">
+              <img src="FBpage.PNG" alt="facebook Page">
+              <div class="meta">Facebook page</div>
+            </div>
+            <div class="thumb" data-title="Logo" data-desc="Product packaging mockups" data-image="parwahlogo.jpg">
+              <img src="parwahlogo.jpg" alt="Design">
+              <div class="meta">Parwah logo</div>
+            </div>
+            <div class="thumb" data-title="PCCA" data-desc="Pak Climate Change Analyzer" data-image="PCCA copy.jpg">
+              <img src="PCCA copy.jpg" alt="Design">
+              <div class="meta">PCCA logo</div>
+            </div>
+            <div class="thumb" data-title="Logo" data-desc="Soft Tech logo Design" data-image="logoo.png">
+              <img src="logoo.PNG" alt="Design">
+              <div class="meta">Soft Tech logo</div>
+            </div>
+              <div class="thumb" data-title="Doctor" data-desc="Doctor character design" data-image="doc.PNG">
+              <img src="doc.PNG" alt="design">
+              <div class="meta">doctor</div>
+            </div>
+              <div class="thumb" data-title="Logo" data-desc="character Design" data-image="character.PNG">
+              <img src="character.PNG" alt="Design">
+              <div class="meta">character</div>
+            </div>
+              <div class="thumb" data-title="Logo" data-desc="character design" data-image="cha.PNG">
+              <img src="cha.PNG" alt="Design">
+              <div class="meta">character</div>
+            </div>
+              
+          </div>
+        </div>
+
+        
+
+        <div class="card section">
+          <h2 id="about">About & Education</h2>
+          <p style="margin:0 0 10px">Bachelor of Computer Science (BCS), Shaheed Benazir Bhutto Women University — 2021–2025</p>
+          <p class="muted">Relevant coursework: Web Application Development, Database Systems, Software Engineering.</p>
+        </div>
+
+        <div class="card section">
+          <h2>Skills</h2>
+          <div class="skills">
+            <div class="skill">HTML & CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">Tailwind CSS</div>
+            <div class="skill">Responsive Design</div>
+            <div class="skill">Responsive Design</div>
+            <div class="skill">Adobe Photoshop</div>
+            <div class="skill">Adobe Illustrator</div>
+            <div class="skill">Canva</div>
+            <div class="skill">Adobe After Effects</div>
+            <div class="skill">Typography</div>
+            <div class="skill">Branding</div>
+          </div>
+        </div>
+
+      </section>
+      <aside class="rightcol">
+        <div class="card section">
+          <h2>Contact</h2>
+          <div class="contact-list">
+            <a href="tel:+923011849911">📞 +92 301 1849911</a>
+            <a href="mailto:sanobarhussain8@gmail.com">✉️ sanobarhussain8@gmail.com</a>
+            <a href="https://github.com/SanoberHussain" target="_blank" rel="noopener">🌐 github.com/SanoberHussain</a>
+            <a href="https://www.linkedin.com/in/sanober-hussain-1497b82a6/" target="_blank" rel="noopener">💼 linkedin.com/in/sanober-hussain-1497b82a6</a>
+          </div>
+        </div>
+
+        <div class="card section">
+          <h2>Experience</h2>
+          <p style="margin:0 0 8px"><strong>Freelance Graphic Designer</strong> (2022 – Present)</p>
+          <p class="muted">Designed logos, posters, social media campaigns, and branding kits for startups and community projects.</p>
+          <p style="margin:12px 0 8px"><strong>Volunteer — Alkhidmat Foundation</strong></p>
+          <p class="muted">Created awareness and promotional materials for healthcare and disaster relief initiatives.</p>
+        </div>
+
+        <div class="card section">
+          <h2>Certifications</h2>
+          <p class="muted" style="margin:0">Google Project Management Professional Certificate — Coursera</p>
+          <p class="muted" style="margin:0">Certificate of Proficiency — Coursera</p>
+        </div>
+
+        <div class="card section">
+          <h2>Availability</h2>
+          <p class="muted" style="margin:0">Open to internships and freelance projects. Available for remote or local work in Peshawar.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>© <span id="year"></span> Sanober Hussain — Built with HTML/CSS</small>
+    </footer>
+  </div>
+
+  <!-- modal for preview -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <img id="modal-img" src="" alt="Project preview">
+      <div class="desc">
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Thumbnail click -> modal
+    document.querySelectorAll('.thumb').forEach(el => {
+      el.addEventListener('click', () => {
+        const img = el.getAttribute('data-image');
+        const title = el.getAttribute('data-title');
+        const desc = el.getAttribute('data-desc');
+        document.getElementById('modal-img').src = img;
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-desc').textContent = desc;
+        document.getElementById('modal').classList.add('open');
+        document.getElementById('modal').setAttribute('aria-hidden','false');
+      })
+    })
+    document.getElementById('modal').addEventListener('click', (e)=>{
+      if(e.target.id==='modal' || e.target.classList.contains('modal-card')){
+        document.getElementById('modal').classList.remove('open');
+        document.getElementById('modal').setAttribute('aria-hidden','true');
+      }
+    })
+
+    // Simple smooth scrolling for nav
+    document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    });
+  </script>
+</body>
+</html>
